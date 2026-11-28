@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" fill="none">
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="50%" stop-color="#0B112B"/>
+      <stop offset="100%" stop-color="#140D33"/>
+    </linearGradient>
+    <radialGradient id="orbBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.48"/>
+      <stop offset="60%" stop-color="#C084FC" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1459"/>
+      <stop offset="48%" stop-color="#1D4ED8"/>
+      <stop offset="80%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="wordGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8">
+        <animate attributeName="stop-color" values="#38BDF8;#818CF8;#C084FC;#38BDF8" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#6366F1">
+        <animate attributeName="stop-color" values="#6366F1;#C084FC;#38BDF8;#6366F1" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#C084FC">
+        <animate attributeName="stop-color" values="#C084FC;#38BDF8;#6366F1;#C084FC" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="waveLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.9"/>
+      <stop offset="80%" stop-color="#C084FC" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#6366F1" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <clipPath id="heroClip">
+      <rect x="2" y="2" width="1196" height="356" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <!-- Base dark cyber canvas -->
+    <rect width="1200" height="360" fill="url(#canvasBg)"/>
+    <rect width="1200" height="360" fill="url(#gridPattern)"/>
+
+    <!-- Drifting aurora glow orbs -->
+    <ellipse cx="260" cy="110" rx="340" ry="210" fill="url(#orbBlue)">
+      <animate attributeName="cx" values="240;320;240" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;145;100" dur="12s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="940" cy="240" rx="360" ry="220" fill="url(#orbViolet)">
+      <animate attributeName="cx" values="950;860;950" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="250;190;250" dur="9s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Subtle scanning light beam -->
+    <rect x="-260" y="0" width="260" height="360" fill="url(#scanBeam)">
+      <animate attributeName="x" values="-260;1320" dur="7.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Twinkling background particles -->
+    <circle cx="110" cy="70" r="2" fill="#38BDF8"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="1060" cy="68" r="2.2" fill="#C084FC"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" begin="0.7s" repeatCount="indefinite"/></circle>
+    <circle cx="1095" cy="195" r="1.8" fill="#38BDF8"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></circle>
+    <circle cx="88" cy="245" r="2" fill="#818CF8"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="2.9s" begin="0.4s" repeatCount="indefinite"/></circle>
+    <circle cx="975" cy="120" r="1.5" fill="#E0E7FF"><animate attributeName="opacity" values="0.15;0.9;0.15" dur="2.4s" begin="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="215" cy="285" r="1.6" fill="#34D399"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.7s" begin="0.9s" repeatCount="indefinite"/></circle>
+
+    <!-- Animated Logo Mark (left-center hero) -->
+    <g transform="translate(155 76)">
+      <animateTransform attributeName="transform" type="translate" values="155 76;155 68;155 76" dur="4.2s" repeatCount="indefinite"/>
+      <!-- Soft halo -->
+      <circle cx="58" cy="62" r="68" fill="#3B82F6" fill-opacity="0.14">
+        <animate attributeName="r" values="64;74;64" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="fill-opacity" values="0.1;0.22;0.1" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Speech bubble body -->
+      <path d="M12 42 C12 20 26 8 52 8 L72 8 C98 8 112 20 112 42 L112 72 C112 94 98 106 72 106 L58 106 L44 122 L44 106 C24 106 12 94 12 72 Z" fill="url(#logoGrad)" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5"/>
+      <!-- Stylized crisp white 'N' -->
+      <path d="M48 64 V32 C48 25 56 23 61 28 L86 55 V31 C86 24 98 24 98 31 V88 C98 95 90 97 85 92 L60 65 L54 71 C50 75 48 70 48 64 Z" fill="#FFFFFF"/>
+      <!-- Three animated glowing typing dots -->
+      <circle cx="28" cy="84" r="5" fill="#38BDF8">
+        <animate attributeName="cy" values="84;79;84" dur="1.4s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="1.4s" begin="0s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="42" cy="84" r="5" fill="#818CF8">
+        <animate attributeName="cy" values="84;79;84" dur="1.4s" begin="0.22s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="1.4s" begin="0.22s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="56" cy="84" r="5" fill="#C084FC">
+        <animate attributeName="cy" values="84;79;84" dur="1.4s" begin="0.44s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="1.4s" begin="0.44s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Twin twinkling 4-point sparkles -->
+      <g transform="translate(122 14)">
+        <path d="M0 -14 L3.5 -3.5 L14 0 L3.5 3.5 L0 14 L-3.5 3.5 L-14 0 L-3.5 -3.5 Z" fill="#38BDF8">
+          <animateTransform attributeName="transform" type="scale" values="0.88;1.18;0.88" dur="2.2s" repeatCount="indefinite"/>
+        </path>
+      </g>
+      <g transform="translate(136 36)">
+        <path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#A855F7">
+          <animateTransform attributeName="transform" type="scale" values="1.15;0.75;1.15" dur="1.9s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+
+    <!-- Live workspace badge -->
+    <g transform="translate(332 64)">
+      <rect x="0" y="0" width="290" height="30" rx="15" fill="#1E1B4B" fill-opacity="0.85" stroke="#6366F1" stroke-opacity="0.55" stroke-width="1"/>
+      <circle cx="18" cy="15" r="4.5" fill="#34D399">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="18" cy="15" r="8" stroke="#34D399" stroke-width="1" stroke-opacity="0.45">
+        <animate attributeName="r" values="5;10;5" dur="1.4s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.6;0;0.6" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="32" y="19.5" fill="#E0E7FF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">NEXT-GEN MULTI-MODEL AI WORKSPACE</text>
+    </g>
+
+    <!-- Main Hero Wordmark -->
+    <text x="330" y="168" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="74" font-weight="900" letter-spacing="-2">Nexa<tspan fill="url(#wordGrad)">Chat</tspan></text>
+
+    <!-- Subtitle -->
+    <text x="332" y="206" fill="#CBD5E1" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">
+      Full-stack streaming AI assistant powered by Next.js 16, AI SDK v7, OpenRouter &amp; Prisma 7
+    </text>
+
+    <!-- Staggered Animated Capability Pills -->
+    <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">
+      <g transform="translate(332 232)">
+        <animateTransform attributeName="transform" type="translate" values="332 232;332 228;332 232" dur="3.4s" begin="0s" repeatCount="indefinite"/>
+        <rect width="154" height="32" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.5"/>
+        <circle cx="16" cy="16" r="4" fill="#38BDF8"/>
+        <text x="28" y="20.5" fill="#E0F2FE">Free LLM Router</text>
+      </g>
+      <g transform="translate(498 232)">
+        <animateTransform attributeName="transform" type="translate" values="498 232;498 228;498 232" dur="3.4s" begin="0.4s" repeatCount="indefinite"/>
+        <rect width="144" height="32" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#818CF8" stroke-opacity="0.5"/>
+        <circle cx="16" cy="16" r="4" fill="#818CF8"/>
+        <text x="28" y="20.5" fill="#E0E7FF">Vision &amp; PDFs</text>
+      </g>
+      <g transform="translate(654 232)">
+        <animateTransform attributeName="transform" type="translate" values="654 232;654 228;654 232" dur="3.4s" begin="0.8s" repeatCount="indefinite"/>
+        <rect width="166" height="32" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#C084FC" stroke-opacity="0.5"/>
+        <circle cx="16" cy="16" r="4" fill="#C084FC"/>
+        <text x="28" y="20.5" fill="#F3E8FF">Chain-of-Thought</text>
+      </g>
+      <g transform="translate(832 232)">
+        <animateTransform attributeName="transform" type="translate" values="832 232;832 228;832 232" dur="3.4s" begin="1.2s" repeatCount="indefinite"/>
+        <rect width="128" height="32" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#34D399" stroke-opacity="0.5"/>
+        <circle cx="16" cy="16" r="4" fill="#34D399"/>
+        <text x="28" y="20.5" fill="#D1FAE5">5 Personas</text>
+      </g>
+      <g transform="translate(972 232)">
+        <animateTransform attributeName="transform" type="translate" values="972 232;972 228;972 232" dur="3.4s" begin="1.6s" repeatCount="indefinite"/>
+        <rect width="140" height="32" rx="16" fill="#0F172A" fill-opacity="0.88" stroke="#FBBF24" stroke-opacity="0.5"/>
+        <circle cx="16" cy="16" r="4" fill="#FBBF24"/>
+        <text x="28" y="20.5" fill="#FEF3C7">GitHub Auth</text>
+      </g>
+    </g>
+
+    <!-- Animated Neural Streaming Wave at Bottom -->
+    <path d="M0 318 Q 150 296, 300 318 T 600 318 T 900 318 T 1200 318" stroke="url(#waveLine)" stroke-width="2" fill="none">
+      <animate attributeName="d"
+        values="M0 318 Q 150 296, 300 318 T 600 318 T 900 318 T 1200 318;
+                M0 318 Q 150 338, 300 318 T 600 318 T 900 318 T 1200 318;
+                M0 318 Q 150 296, 300 318 T 600 318 T 900 318 T 1200 318"
+        dur="5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0 326 Q 150 344, 300 326 T 600 326 T 900 326 T 1200 326" stroke="url(#waveLine)" stroke-width="1.3" stroke-opacity="0.55" fill="none">
+      <animate attributeName="d"
+        values="M0 326 Q 150 344, 300 326 T 600 326 T 900 326 T 1200 326;
+                M0 326 Q 150 306, 300 326 T 600 326 T 900 326 T 1200 326;
+                M0 326 Q 150 344, 300 326 T 600 326 T 900 326 T 1200 326"
+        dur="4.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="2" y="2" width="1196" height="356" rx="24" stroke="url(#borderGlow)" stroke-width="1.8" fill="none"/>
+</svg>

@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "streamdown/styles.css";
+@source "../node_modules/streamdown/dist/*.js";
+@source "../node_modules/@streamdown/code/dist/*.js";
+@source "../node_modules/@streamdown/mermaid/dist/*.js";
+@source "../node_modules/@streamdown/math/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(0.992 0.002 275);
+  --foreground: oklch(0.145 0.01 275);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0.01 275);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0.01 275);
+  --primary: oklch(0.491 0.25 278);
+  --primary-foreground: oklch(0.985 0.005 278);
+  --secondary: oklch(0.955 0.006 275);
+  --secondary-foreground: oklch(0.21 0.01 275);
+  --muted: oklch(0.958 0.005 275);
+  --muted-foreground: oklch(0.51 0.02 275);
+  --accent: oklch(0.95 0.008 275);
+  --accent-foreground: oklch(0.19 0.015 275);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.908 0.008 275);
+  --input: oklch(0.908 0.008 275);
+  --ring: oklch(0.58 0.2 278);
+  --chart-1: oklch(0.905 0.182 98.111);
+  --chart-2: oklch(0.795 0.184 86.047);
+  --chart-3: oklch(0.681 0.162 75.834);
+  --chart-4: oklch(0.554 0.135 66.442);
+  --chart-5: oklch(0.476 0.114 61.907);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.975 0.004 275);
+  --sidebar-foreground: oklch(0.16 0.01 275);
+  --sidebar-primary: oklch(0.52 0.25 278);
+  --sidebar-primary-foreground: oklch(0.985 0.005 278);
+  --sidebar-accent: oklch(0.935 0.01 275);
+  --sidebar-accent-foreground: oklch(0.19 0.015 275);
+  --sidebar-border: oklch(0.908 0.008 275);
+  --sidebar-ring: oklch(0.58 0.2 278);
+}
+
+.dark {
+  --background: oklch(0.13 0.009 275);
+  --foreground: oklch(0.96 0.005 275);
+  --card: oklch(0.168 0.011 275);
+  --card-foreground: oklch(0.96 0.005 275);
+  --popover: oklch(0.185 0.013 275);
+  --popover-foreground: oklch(0.96 0.005 275);
+  --primary: oklch(0.60 0.23 278);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.014 275);
+  --secondary-foreground: oklch(0.96 0.005 275);
+  --muted: oklch(0.205 0.012 275);
+  --muted-foreground: oklch(0.68 0.016 275);
+  --accent: oklch(0.24 0.016 275);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.66 0.2 22);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.60 0.22 278);
+  --chart-1: oklch(0.905 0.182 98.111);
+  --chart-2: oklch(0.795 0.184 86.047);
+  --chart-3: oklch(0.681 0.162 75.834);
+  --chart-4: oklch(0.554 0.135 66.442);
+  --chart-5: oklch(0.476 0.114 61.907);
+  --sidebar: oklch(0.15 0.01 275);
+  --sidebar-foreground: oklch(0.94 0.006 275);
+  --sidebar-primary: oklch(0.62 0.23 278);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.22 0.015 275);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.60 0.22 278);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 30%, transparent) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklch, var(--muted-foreground) 26%, transparent);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklch, var(--muted-foreground) 48%, transparent);
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Loading Page Animations */
+@keyframes progress {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  49% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  50% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+.animate-progress {
+  animation: progress 2s ease-in-out infinite;
+}
+
+.animation-delay-0 {
+  animation-delay: 0s;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-400 {
+  animation-delay: 0.4s;
+}
+
+/* AI Message Formatting Improvements */
+.message-content {
+  @apply text-[15px] leading-7 tracking-[-0.006em] break-words;
+}
+
+.message-content h1 {
+  @apply text-xl sm:text-2xl font-bold mt-6 mb-3 text-foreground tracking-tight;
+}
+
+.message-content h2 {
+  @apply text-lg sm:text-xl font-bold mt-5 mb-2.5 text-foreground tracking-tight;
+}
+
+.message-content h3 {
+  @apply text-base sm:text-lg font-semibold mt-4 mb-2 text-foreground;
+}
+
+.message-content h4 {
+  @apply text-[15px] font-semibold mt-3 mb-1.5 text-foreground;
+}
+
+.message-content p {
+  @apply mb-3.5 text-foreground/90;
+}
+
+.message-content p:last-child {
+  @apply mb-0;
+}
+
+.message-content ul,
+.message-content ol {
+  @apply mb-3.5 ml-5 space-y-1.5;
+}
+
+.message-content ul:last-child,
+.message-content ol:last-child {
+  @apply mb-0;
+}
+
+.message-content ul {
+  @apply list-disc;
+}
+
+.message-content ol {
+  @apply list-decimal;
+}
+
+.message-content li {
+  @apply text-foreground/90 pl-0.5;
+}
+
+.message-content li > ul,
+.message-content li > ol {
+  @apply mt-1.5 mb-0;
+}
+
+.message-content strong {
+  @apply font-semibold text-foreground;
+}
+
+.message-content em {
+  @apply italic;
+}
+
+.message-content blockquote {
+  @apply border-l-3 border-primary/50 pl-4 py-2 my-3.5 rounded-r-lg italic text-muted-foreground bg-muted/40;
+}
+
+.message-content hr {
+  @apply my-5 border-border/70;
+}
+
+.message-content a {
+  @apply text-primary underline-offset-4 hover:underline font-medium;
+}
+
+.message-content table {
+  @apply block w-full overflow-x-auto border-collapse my-4 text-sm rounded-xl border border-border/70;
+}
+
+.message-content th,
+.message-content td {
+  @apply border border-border/60 px-3.5 py-2 text-left;
+}
+
+.message-content th {
+  @apply bg-muted/60 font-semibold text-foreground;
+}
+
+.message-content pre {
+  @apply my-3 overflow-x-auto rounded-xl;
+}
+
+.message-content code {
+  @apply font-mono text-[13px];
+}
+
+.message-content :not(pre) > code {
+  @apply bg-muted/85 border border-border/60 px-1.5 py-0.5 rounded-md text-[13px] text-primary;
+}
+
+.message-content img {
+  @apply max-w-full h-auto rounded-xl my-3 border border-border/50;
+}
+
+/* Tighter, crisp typography inside user chat bubbles */
+.group.is-user .message-content {
+  @apply text-[14.5px] leading-6;
+}
+
+.group.is-user .message-content p {
+  @apply text-foreground mb-2;
+}
+
+.group.is-user .message-content p:last-child {
+  @apply mb-0;
+}
+
+.group.is-user .message-content pre {
+  @apply my-2 text-left;
+}

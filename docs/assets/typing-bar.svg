@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="58" viewBox="0 0 920 58" fill="none">
+  <defs>
+    <linearGradient id="barBg" x1="0" y1="0" x2="920" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1126"/>
+      <stop offset="100%" stop-color="#141336"/>
+    </linearGradient>
+    <linearGradient id="barStroke" x1="0" y1="0" x2="920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <clipPath id="clip1">
+      <rect x="60" y="12" width="0" height="34">
+        <animate attributeName="width" values="0;780;780;0;0" keyTimes="0;0.14;0.23;0.25;1" dur="16s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="clip2">
+      <rect x="60" y="12" width="0" height="34">
+        <animate attributeName="width" values="0;0;780;780;0;0" keyTimes="0;0.25;0.39;0.48;0.50;1" dur="16s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="clip3">
+      <rect x="60" y="12" width="0" height="34">
+        <animate attributeName="width" values="0;0;780;780;0;0" keyTimes="0;0.50;0.64;0.73;0.75;1" dur="16s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="clip4">
+      <rect x="60" y="12" width="0" height="34">
+        <animate attributeName="width" values="0;0;780;780;0" keyTimes="0;0.75;0.89;0.98;1" dur="16s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="917" height="55" rx="16" fill="url(#barBg)" stroke="url(#barStroke)" stroke-opacity="0.6" stroke-width="1.5"/>
+
+  <!-- Pulsing Sparkle Icon -->
+  <g transform="translate(32 29)">
+    <path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z" fill="#38BDF8">
+      <animateTransform attributeName="transform" type="scale" values="0.88;1.15;0.88" dur="2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- 4 Cycling Animated Typewriter Lines -->
+  <g font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="500">
+    <g clip-path="url(#clip1)">
+      <text x="64" y="34" fill="#E0F2FE">Stream 100% free OpenRouter LLMs with automatic 3-model failover...</text>
+    </g>
+    <g clip-path="url(#clip2)">
+      <text x="64" y="34" fill="#E0E7FF">Drop images, PDFs &amp; 30+ code formats with instant Vision routing...</text>
+    </g>
+    <g clip-path="url(#clip3)">
+      <text x="64" y="34" fill="#F3E8FF">Render live Reasoning, Mermaid diagrams, KaTeX math &amp; Shiki code...</text>
+    </g>
+    <g clip-path="url(#clip4)">
+      <text x="64" y="34" fill="#D1FAE5">Switch between Balanced, Coder, Concise, Teacher &amp; Creative modes...</text>
+    </g>
+  </g>
+
+  <!-- Animated Blinking Prompt Indicator -->
+  <rect x="844" y="19" width="2.5" height="20" rx="1.2" fill="#38BDF8">
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Glowing Send Button -->
+  <g transform="translate(866 12)">
+    <rect width="34" height="34" rx="10" fill="url(#barStroke)">
+      <animate attributeName="opacity" values="0.85;1;0.85" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M17 24V11M17 11L12 16M17 11L22 16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

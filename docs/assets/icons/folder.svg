@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="fld" x1="6" y1="8" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#bg)" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M6.5 11C6.5 9.6 7.6 8.5 9 8.5H13.5L15.8 11H23C24.4 11 25.5 12.1 25.5 13.5V21.5C25.5 22.9 24.4 24 23 24H9C7.6 24 6.5 22.9 6.5 21.5V11Z" fill="url(#fld)" fill-opacity="0.22" stroke="url(#fld)" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="10.5" y1="16" x2="18.5" y2="16" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round">
+    <animate attributeName="x2" values="13;21;13" dur="2.2s" repeatCount="indefinite"/>
+  </line>
+  <line x1="10.5" y1="19.5" x2="16" y2="19.5" stroke="#C084FC" stroke-width="1.5" stroke-linecap="round">
+    <animate attributeName="x2" values="17;12;17" dur="2.2s" repeatCount="indefinite"/>
+  </line>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="290" viewBox="0 0 1100 290" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1100" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060A18"/>
+      <stop offset="100%" stop-color="#130E30"/>
+    </linearGradient>
+    <linearGradient id="strokeG" x1="0" y1="0" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="1097" height="287" rx="20" fill="url(#bg)" stroke="url(#strokeG)" stroke-width="1.5"/>
+
+  <text x="32" y="38" fill="#F8FAFC" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="800">Multimodal Ingestion &amp; Resilient 3-Model Failover Pipeline</text>
+  <text x="32" y="57" fill="#94A3B8" font-family="'Segoe UI', sans-serif" font-size="11.5">Up to 4 attachments via Drag &amp; Drop, File Picker, or Clipboard Paste (Ctrl+V)</text>
+
+  <!-- Flow Pipes -->
+  <path d="M 272 104 L 352 104" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M 272 174 L 352 174" stroke="#C084FC" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M 272 244 L 352 244" stroke="#34D399" stroke-opacity="0.6" stroke-width="2"/>
+
+  <path d="M 602 104 C 655 104, 650 148, 706 148" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="2" fill="none"/>
+  <path d="M 602 174 L 706 174" stroke="#C084FC" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M 602 244 C 655 244, 650 200, 706 200" stroke="#34D399" stroke-opacity="0.6" stroke-width="2" fill="none"/>
+
+  <!-- Moving Packets -->
+  <circle r="4.5" fill="#38BDF8"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 272 104 L 352 104"/></circle>
+  <circle r="4.5" fill="#C084FC"><animateMotion dur="2s" repeatCount="indefinite" path="M 272 174 L 352 174"/></circle>
+  <circle r="4.5" fill="#34D399"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 272 244 L 352 244"/></circle>
+
+  <circle r="4.5" fill="#38BDF8"><animateMotion dur="2s" repeatCount="indefinite" path="M 602 104 C 655 104, 650 148, 706 148"/></circle>
+  <circle r="4.5" fill="#C084FC"><animateMotion dur="1.8s" repeatCount="indefinite" path="M 602 174 L 706 174"/></circle>
+  <circle r="4.5" fill="#34D399"><animateMotion dur="2.1s" repeatCount="indefinite" path="M 602 244 C 655 244, 650 200, 706 200"/></circle>
+
+  <!-- COLUMN 1: Inputs -->
+  <g transform="translate(32 76)" font-family="'Segoe UI', sans-serif">
+    <rect width="240" height="56" rx="12" fill="#0C4A6E" fill-opacity="0.35" stroke="#38BDF8" stroke-opacity="0.55"/>
+    <text x="14" y="23" fill="#E0F2FE" font-size="12.5" font-weight="700">Images (PNG · JPG · WebP · GIF)</text>
+    <text x="14" y="42" fill="#7DD3FC" font-size="11">Up to 10 MB raw · Lightbox Zoom</text>
+
+    <rect y="70" width="240" height="56" rx="12" fill="#3B0764" fill-opacity="0.38" stroke="#C084FC" stroke-opacity="0.55"/>
+    <text x="14" y="93" fill="#F3E8FF" font-size="12.5" font-weight="700">PDF Documents</text>
+    <text x="14" y="112" fill="#D8B4FE" font-size="11">Up to 4 MB · Native FileUIPart</text>
+
+    <rect y="140" width="240" height="56" rx="12" fill="#064E3B" fill-opacity="0.35" stroke="#34D399" stroke-opacity="0.55"/>
+    <text x="14" y="163" fill="#D1FAE5" font-size="12.5" font-weight="700">30+ Code &amp; Text Formats</text>
+    <text x="14" y="182" fill="#6EE7B7" font-size="11">Up to 250 KB · TS, PY, SQL, JSON...</text>
+  </g>
+
+  <!-- COLUMN 2: Smart Processing -->
+  <g transform="translate(352 76)" font-family="'Segoe UI', sans-serif">
+    <rect width="250" height="56" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="14" y="23" fill="#F8FAFC" font-size="12" font-weight="700">Canvas Downscale &amp; White Fill</text>
+    <text x="14" y="42" fill="#94A3B8" font-size="10.5">≤1600px · JPEG 0.9 · OCR-safe PNGs</text>
+
+    <rect y="70" width="250" height="56" rx="12" fill="#0F172A" stroke="#C084FC" stroke-opacity="0.45"/>
+    <text x="14" y="93" fill="#F8FAFC" font-size="12" font-weight="700">OpenRouter file-parser Plugin</text>
+    <text x="14" y="112" fill="#94A3B8" font-size="10.5">Auto-enables pdf: { engine: "pdf-text" }</text>
+
+    <rect y="140" width="250" height="56" rx="12" fill="#0F172A" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="14" y="163" fill="#F8FAFC" font-size="12" font-weight="700">Syntax-Fenced Prompt Inlining</text>
+    <text x="14" y="182" fill="#94A3B8" font-size="10.5">≤24,000 chars · Works on ANY free LLM</text>
+  </g>
+
+  <!-- COLUMN 3: Resilient Router & Failover Shield -->
+  <g transform="translate(706 76)" font-family="'Segoe UI', sans-serif">
+    <rect width="362" height="196" rx="16" fill="#131636" stroke="#818CF8" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="18" y="27" fill="#E0E7FF" font-size="13" font-weight="800">SMART VISION SWITCH &amp; 3-MODEL FAILOVER</text>
+
+    <!-- Primary -> Backup 1 -> Backup 2 -->
+    <g transform="translate(18 42)">
+      <rect width="100" height="44" rx="10" fill="#1E1B4B" stroke="#38BDF8" stroke-opacity="0.7"/>
+      <text x="50" y="19" text-anchor="middle" fill="#38BDF8" font-size="10" font-weight="700">PRIMARY</text>
+      <text x="50" y="34" text-anchor="middle" fill="#F8FAFC" font-size="10.5">Selected LLM</text>
+
+      <path d="M 103 22 L 114 22" stroke="#818CF8" stroke-width="1.8"/>
+      <rect x="114" width="100" height="44" rx="10" fill="#1E1B4B" stroke="#818CF8" stroke-opacity="0.6"/>
+      <text x="164" y="19" text-anchor="middle" fill="#A5B4FC" font-size="10" font-weight="700">FALLBACK #1</text>
+      <text x="164" y="34" text-anchor="middle" fill="#F8FAFC" font-size="10.5">Nemotron VL</text>
+
+      <path d="M 217 22 L 228 22" stroke="#C084FC" stroke-width="1.8"/>
+      <rect x="228" width="98" height="44" rx="10" fill="#1E1B4B" stroke="#C084FC" stroke-opacity="0.6"/>
+      <text x="277" y="19" text-anchor="middle" fill="#E9D5FF" font-size="10" font-weight="700">FALLBACK #2</text>
+      <text x="277" y="34" text-anchor="middle" fill="#F8FAFC" font-size="10.5">Free Router</text>
+    </g>
+
+    <g transform="translate(18 102)" font-size="11">
+      <circle cx="6" cy="8" r="3.5" fill="#38BDF8">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="18" y="12" fill="#CBD5E1">Auto-switches to Vision model on Image/PDF</text>
+
+      <circle cx="6" cy="34" r="3.5" fill="#FBBF24">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" begin="0.5s" repeatCount="indefinite"/>
+      </circle>
+      <text x="18" y="38" fill="#CBD5E1">Sanitizes past binaries on text-only turns</text>
+
+      <circle cx="6" cy="60" r="3.5" fill="#34D399">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" begin="1s" repeatCount="indefinite"/>
+      </circle>
+      <text x="18" y="64" fill="#CBD5E1">Strips base64 URLs in sidebar list queries</text>
+    </g>
+  </g>
+</svg>

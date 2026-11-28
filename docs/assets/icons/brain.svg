@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#2E1065"/>
+    </linearGradient>
+    <linearGradient id="br" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#bg)" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M12.5 8.5C10 8.5 8.5 10.3 8.5 12.2C7.2 13 6.5 14.5 7 16.2C6.8 18.2 8 20 9.8 20.6C10.4 22.3 12 23.5 14 23.5H15.2V8.5H12.5Z" stroke="url(#br)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M19.5 8.5C22 8.5 23.5 10.3 23.5 12.2C24.8 13 25.5 14.5 25 16.2C25.2 18.2 24 20 22.2 20.6C21.6 22.3 20 23.5 18 23.5H16.8V8.5H19.5Z" stroke="url(#br)" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="11.5" cy="13.5" r="1.4" fill="#38BDF8">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="20.5" cy="13.5" r="1.4" fill="#C084FC">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="11.5" cy="18.5" r="1.4" fill="#818CF8">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="20.5" cy="18.5" r="1.4" fill="#34D399">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" begin="1.3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

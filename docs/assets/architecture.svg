@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="450" viewBox="0 0 1100 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1100" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060A18"/>
+      <stop offset="100%" stop-color="#110E2E"/>
+    </linearGradient>
+    <linearGradient id="border" x1="0" y1="0" x2="1100" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.5"/>
+    </linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#6366F1" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="1.5" y="1.5" width="1097" height="447" rx="20" fill="url(#bg)" stroke="url(#border)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1096" height="446" rx="20" fill="url(#dots)"/>
+
+  <!-- Title Bar -->
+  <text x="34" y="42" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800">NexaChat End-to-End System Architecture</text>
+  <text x="34" y="62" fill="#94A3B8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12">Live request, authentication, streaming token, and persistence pipelines</text>
+
+  <!-- Legend -->
+  <g transform="translate(650 32)" font-family="'Segoe UI', -apple-system, sans-serif" font-size="11" font-weight="600">
+    <circle cx="8" cy="8" r="4" fill="#38BDF8"/><text x="18" y="12" fill="#BAE6FD">Prompt / Media</text>
+    <circle cx="122" cy="8" r="4" fill="#C084FC"/><text x="132" y="12" fill="#E9D5FF">SSE Token Stream</text>
+    <circle cx="248" cy="8" r="4" fill="#34D399"/><text x="258" y="12" fill="#A7F3D0">Prisma DB</text>
+    <circle cx="336" cy="8" r="4" fill="#FBBF24"/><text x="346" y="12" fill="#FDE68A">Auth Guard</text>
+  </g>
+
+  <!-- CONNECTION PATHS -->
+  <!-- Client -> Auth/Actions -->
+  <path id="pClientAuth" d="M 300 165 L 385 165" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="5 5"/>
+  <!-- Client -> API Router -->
+  <path id="pClientApi" d="M 300 285 L 385 285" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2.2"/>
+  <!-- API Router -> Client (SSE Stream Return) -->
+  <path id="pApiClient" d="M 385 315 L 300 315" stroke="#C084FC" stroke-opacity="0.6" stroke-width="2.2"/>
+  <!-- Auth -> Postgres -->
+  <path id="pAuthDb" d="M 675 165 L 770 165" stroke="#34D399" stroke-opacity="0.55" stroke-width="2"/>
+  <!-- API -> OpenRouter -->
+  <path id="pApiOr" d="M 675 295 L 770 295" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2.2"/>
+  <!-- OpenRouter -> API (Stream Back) -->
+  <path id="pOrApi" d="M 770 325 L 675 325" stroke="#C084FC" stroke-opacity="0.6" stroke-width="2.2"/>
+  <!-- API -> Postgres (onFinish persist) -->
+  <path id="pApiDb" d="M 675 268 C 725 268, 720 198, 770 198" stroke="#34D399" stroke-opacity="0.6" stroke-width="2" fill="none"/>
+
+  <!-- ANIMATED DATA PACKETS -->
+  <circle r="4.5" fill="#FBBF24">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 300 165 L 385 165"/>
+  </circle>
+  <circle r="5" fill="#38BDF8">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 300 285 L 385 285"/>
+  </circle>
+  <circle r="5" fill="#C084FC">
+    <animateMotion dur="1.7s" repeatCount="indefinite" path="M 385 315 L 300 315"/>
+  </circle>
+  <circle r="4.5" fill="#34D399">
+    <animateMotion dur="2.3s" repeatCount="indefinite" path="M 675 165 L 770 165"/>
+  </circle>
+  <circle r="5" fill="#38BDF8">
+    <animateMotion dur="1.9s" repeatCount="indefinite" path="M 675 295 L 770 295"/>
+  </circle>
+  <circle r="5" fill="#C084FC">
+    <animateMotion dur="1.5s" repeatCount="indefinite" path="M 770 325 L 675 325"/>
+  </circle>
+  <circle r="4.5" fill="#34D399">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 675 268 C 725 268, 720 198, 770 198"/>
+  </circle>
+
+  <!-- NODE 1: Client Workspace (Left) -->
+  <g transform="translate(34 95)">
+    <rect width="266" height="315" rx="16" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="266" height="36" rx="16" fill="#1E293B"/>
+    <rect x="0" y="20" width="266" height="16" fill="#1E293B"/>
+    <circle cx="18" cy="18" r="4.5" fill="#38BDF8">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="23" fill="#E0F2FE" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700">BROWSER CLIENT · NEXT.JS 16</text>
+
+    <g transform="translate(14 50)" font-family="'Segoe UI', sans-serif">
+      <rect width="238" height="44" rx="10" fill="#172554" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.3"/>
+      <text x="12" y="19" fill="#F8FAFC" font-size="12" font-weight="700">Multimodal Composer</text>
+      <text x="12" y="35" fill="#94A3B8" font-size="10.5">Drop/Paste · Canvas ≤1600px · 4 Files</text>
+
+      <rect y="54" width="238" height="44" rx="10" fill="#1E1B4B" fill-opacity="0.65" stroke="#818CF8" stroke-opacity="0.35"/>
+      <text x="12" y="73" fill="#F8FAFC" font-size="12" font-weight="700">AI SDK v7 useChat Hook</text>
+      <text x="12" y="89" fill="#94A3B8" font-size="10.5">Edit/Resend · Regenerate · Stop Stream</text>
+
+      <rect y="108" width="238" height="44" rx="10" fill="#2E1065" fill-opacity="0.55" stroke="#C084FC" stroke-opacity="0.35"/>
+      <text x="12" y="127" fill="#F8FAFC" font-size="12" font-weight="700">Streamdown + Reasoning UI</text>
+      <text x="12" y="143" fill="#94A3B8" font-size="10.5">Shiki Code · KaTeX · Mermaid · CJK</text>
+
+      <rect y="162" width="238" height="44" rx="10" fill="#0F172A" stroke="#34D399" stroke-opacity="0.35"/>
+      <text x="12" y="181" fill="#F8FAFC" font-size="12" font-weight="700">Sidebar &amp; TanStack Query</text>
+      <text x="12" y="197" fill="#94A3B8" font-size="10.5">Date Groups · Search · MD Export · Theme</text>
+
+      <rect y="216" width="238" height="34" rx="10" fill="#0B1126" stroke="#6366F1" stroke-opacity="0.35"/>
+      <text x="12" y="237" fill="#C7D2FE" font-size="11" font-weight="600">Model Picker (5m cache) + 5 Personas</text>
+    </g>
+  </g>
+
+  <!-- NODE 2: Auth & Server Actions (Top Center) -->
+  <g transform="translate(385 95)">
+    <rect width="290" height="126" rx="16" fill="#0F172A" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="290" height="34" rx="16" fill="#1E293B"/>
+    <rect x="0" y="18" width="290" height="16" fill="#1E293B"/>
+    <circle cx="18" cy="17" r="4.5" fill="#FBBF24">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="21.5" fill="#FEF3C7" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700">BETTER AUTH + SERVER ACTIONS</text>
+    <g transform="translate(14 46)" font-family="'Segoe UI', sans-serif">
+      <text x="0" y="14" fill="#F8FAFC" font-size="11.5" font-weight="700">• /api/auth/[...all] · GitHub OAuth 2.0</text>
+      <text x="0" y="34" fill="#CBD5E1" font-size="11">• requireAuth() / requireUnAuth() Guards</text>
+      <text x="0" y="54" fill="#CBD5E1" font-size="11">• CRUD: createChat, rename, deleteFrom</text>
+      <text x="0" y="72" fill="#94A3B8" font-size="10.5">• 10MB body limit · Profile avatar updates</text>
+    </g>
+  </g>
+
+  <!-- NODE 3: AI API Router (Bottom Center) -->
+  <g transform="translate(385 242)">
+    <rect width="290" height="168" rx="16" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="0" y="0" width="290" height="34" rx="16" fill="#1E1B4B"/>
+    <rect x="0" y="18" width="290" height="16" fill="#1E1B4B"/>
+    <circle cx="18" cy="17" r="4.5" fill="#818CF8">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="21.5" fill="#E0E7FF" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700">AI STREAMING &amp; MODEL ROUTES</text>
+    <g transform="translate(14 48)" font-family="'Segoe UI', sans-serif">
+      <text x="0" y="13" fill="#38BDF8" font-size="11.5" font-weight="700">POST /api/chat</text>
+      <text x="0" y="31" fill="#CBD5E1" font-size="11">• Session &amp; chat ownership verification</text>
+      <text x="0" y="48" fill="#CBD5E1" font-size="11">• Vision auto-switch &amp; 3-model failover</text>
+      <text x="0" y="65" fill="#CBD5E1" font-size="11">• PDF file-parser + history sanitization</text>
+      <text x="0" y="82" fill="#CBD5E1" font-size="11">• consumeStream() + onFinish DB write</text>
+      <text x="0" y="104" fill="#C084FC" font-size="11.5" font-weight="700">GET /api/ai/get-model <tspan fill="#94A3B8" font-weight="500">(5m ISR)</tspan></text>
+    </g>
+  </g>
+
+  <!-- NODE 4: PostgreSQL + Prisma 7 (Top Right) -->
+  <g transform="translate(770 95)">
+    <rect width="296" height="134" rx="16" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="0" y="0" width="296" height="34" rx="16" fill="#064E3B" fill-opacity="0.7"/>
+    <rect x="0" y="18" width="296" height="16" fill="#064E3B" fill-opacity="0.7"/>
+    <circle cx="18" cy="17" r="4.5" fill="#34D399">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="21.5" fill="#D1FAE5" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700">POSTGRESQL + PRISMA 7</text>
+    <g transform="translate(14 48)" font-family="'Segoe UI', sans-serif">
+      <text x="0" y="13" fill="#F8FAFC" font-size="11.5" font-weight="700">@prisma/adapter-pg + pg Pool</text>
+      <text x="0" y="33" fill="#CBD5E1" font-size="11">• User, Session, Account, Verification</text>
+      <text x="0" y="51" fill="#CBD5E1" font-size="11">• Chat [userId, updatedAt] (Cascade)</text>
+      <text x="0" y="69" fill="#CBD5E1" font-size="11">• Message [chatId, createdAt] JSON parts</text>
+    </g>
+  </g>
+
+  <!-- NODE 5: OpenRouter Free Cloud (Bottom Right) -->
+  <g transform="translate(770 250)">
+    <rect width="296" height="160" rx="16" fill="#0F172A" stroke="#C084FC" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect x="0" y="0" width="296" height="34" rx="16" fill="#3B0764" fill-opacity="0.75"/>
+    <rect x="0" y="18" width="296" height="16" fill="#3B0764" fill-opacity="0.75"/>
+    <circle cx="18" cy="17" r="4.5" fill="#C084FC">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="32" y="21.5" fill="#F3E8FF" font-family="'Segoe UI', sans-serif" font-size="12.5" font-weight="700">OPENROUTER FREE LLM CLOUD</text>
+    <g transform="translate(14 48)" font-family="'Segoe UI', sans-serif">
+      <text x="0" y="13" fill="#F8FAFC" font-size="11.5" font-weight="700">@openrouter/ai-sdk-provider v3</text>
+      <text x="0" y="33" fill="#CBD5E1" font-size="11">• Nemotron 3.5 Super VL / Omni / Ultra</text>
+      <text x="0" y="51" fill="#CBD5E1" font-size="11">• Google Gemma 4 · Ernie 5.5 · Router</text>
+      <text x="0" y="69" fill="#CBD5E1" font-size="11">• Reasoning (sendReasoning: true)</text>
+      <text x="0" y="87" fill="#A78BFA" font-size="10.5" font-weight="600">• Zero-cost ($0/$0) strictly enforced</text>
+    </g>
+  </g>
+</svg>

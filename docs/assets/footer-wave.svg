@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="148" viewBox="0 0 1200 148" fill="none">
+  <defs>
+    <linearGradient id="fBg" x1="0" y1="0" x2="1200" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="50%" stop-color="#0E153A"/>
+      <stop offset="100%" stop-color="#1B1040"/>
+    </linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.25"/>
+    </linearGradient>
+    <clipPath id="fClip">
+      <rect x="1.5" y="1.5" width="1197" height="145" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fClip)">
+    <rect width="1200" height="148" fill="url(#fBg)"/>
+
+    <!-- Flowing Wave Layer 1 -->
+    <path fill="url(#w1)">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M0,96 C200,56 400,136 600,96 C800,56 1000,136 1200,96 L1200,148 L0,148 Z;
+                M0,104 C200,140 400,62 600,104 C800,140 1000,62 1200,104 L1200,148 L0,148 Z;
+                M0,96 C200,56 400,136 600,96 C800,56 1000,136 1200,96 L1200,148 L0,148 Z"/>
+    </path>
+    <!-- Flowing Wave Layer 2 -->
+    <path fill="url(#w2)">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite"
+        values="M0,112 C250,142 450,78 700,112 C950,142 1100,82 1200,106 L1200,148 L0,148 Z;
+                M0,102 C250,74 450,138 700,102 C950,74 1100,134 1200,112 L1200,148 L0,148 Z;
+                M0,112 C250,142 450,78 700,112 C950,142 1100,82 1200,106 L1200,148 L0,148 Z"/>
+    </path>
+
+    <!-- Twinkling Stars -->
+    <circle cx="150" cy="34" r="2" fill="#38BDF8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="310" cy="24" r="1.5" fill="#C084FC"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <circle cx="880" cy="28" r="2" fill="#818CF8"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.1s" begin="1s" repeatCount="indefinite"/></circle>
+    <circle cx="1050" cy="40" r="1.8" fill="#38BDF8"><animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.8s" begin="0.3s" repeatCount="indefinite"/></circle>
+
+    <!-- Footer Title -->
+    <text x="600" y="58" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3">
+      Built with Precision · Powered by NexaChat
+    </text>
+    <text x="600" y="84" text-anchor="middle" fill="#CBD5E1" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13.5" font-weight="500">
+      Next.js 16.2 · React 19 · Vercel AI SDK v7 · OpenRouter · Better Auth · Prisma 7 · PostgreSQL
+    </text>
+  </g>
+  <rect x="1.5" y="1.5" width="1197" height="145" rx="20" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="lay" x1="6" y1="7" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#bg)" stroke="#6366F1" stroke-opacity="0.45" stroke-width="1.2"/>
+  <g>
+    <path d="M16 7.5L25 12L16 16.5L7 12L16 7.5Z" fill="#6366F1" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.5" stroke-linejoin="round"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0" dur="2.2s" repeatCount="indefinite"/>
+  </g>
+  <path d="M7 16.5L16 21L25 16.5" stroke="#818CF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="2.2s" begin="0.3s" repeatCount="indefinite"/>
+  </path>
+  <path d="M7 21L16 25.5L25 21" stroke="#C084FC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="2.2s" begin="0.6s" repeatCount="indefinite"/>
+  </path>
+</svg>
