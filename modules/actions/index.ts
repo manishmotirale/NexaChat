@@ -12,12 +12,6 @@ interface IcreateChatWithMessage {
   files?: FileUIPart[];
 }
 
-export interface ApiResponse<T = unknown> {
-  success: boolean;
-  message?: string;
-  data?: T;
-}
-
 export async function createChatWithMessage({
   content,
   model,

@@ -14,6 +14,8 @@ import {
 } from "@openrouter/ai-sdk-provider";
 import { NextRequest } from "next/server";
 
+export const maxDuration = 60;
+
 const openRouter = createOpenRouter({
   apiKey: process.env.OPENROUTER_API_KEY!,
 });

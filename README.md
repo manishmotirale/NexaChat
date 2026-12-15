@@ -38,7 +38,8 @@
   <a href="#api--server-actions-reference"><b>API &amp; Actions</b></a> •
   <a href="#project-structure"><b>Structure</b></a> •
   <a href="#environment-variables--security"><b>Security &amp; Env</b></a> •
-  <a href="#getting-started"><b>Quick Start</b></a>
+  <a href="#getting-started"><b>Quick Start</b></a> •
+  <a href="#deployment--roadmap"><b>Deployment</b></a>
 </p>
 
 </div>
@@ -317,12 +318,11 @@ sequenceDiagram
 | :--- | :--- | :--- |
 | **Framework &amp; Runtime** | `next@16.2.10` · `react@19.2.4` · `react-dom@19.2.4` · `typescript@5` | App Router, React Server Components, Server Actions (`10mb` body limit), ISR caching |
 | **AI &amp; Streaming** | `ai@7.0.37` · `@ai-sdk/react@4.0.40` · `@openrouter/ai-sdk-provider@3.0.0` | Multi-model streaming (`streamText`, `useChat`, `DefaultChatTransport`), reasoning deltas, 3-model failover |
-| **Rich Markdown &amp; Media** | `streamdown@2.5.0` · `@streamdown/code` · `@streamdown/math` · `@streamdown/mermaid` · `@streamdown/cjk` · `shiki@4.3.1` | Streaming syntax-highlighted code blocks, KaTeX equations, Mermaid charts, CJK typography |
-| **Authentication** | `better-auth@1.6.23` (`prismaAdapter` + GitHub OAuth) | Secure session cookies, OAuth callbacks (`/api/auth/[...all]`), server guards (`requireAuth`, `requireUnAuth`) |
+| **Rich Markdown &amp; Media** | `streamdown@2.5.0` · `@streamdown/code` · `@streamdown/math` · `@streamdown/mermaid` · `@streamdown/cjk` | Streaming syntax-highlighted code blocks (Shiki), KaTeX equations, Mermaid charts, CJK typography |
+| **Authentication** | `better-auth@1.6.23` (`prismaAdapter` + `nextCookies` + GitHub OAuth) | Secure session cookies, Vercel `trustedOrigins`, OAuth callbacks (`/api/auth/[...all]`), server guards |
 | **Database &amp; ORM** | `prisma@7.8.0` · `@prisma/client@7.9.0` · `@prisma/adapter-pg@7.8.0` · `pg@8.22.0` | PostgreSQL persistence via Prisma 7 driver adapter (`prisma.config.ts`, generated client in `lib/generated/prisma`) |
 | **State &amp; Data Fetching** | `@tanstack/react-query@5.101.3` · `date-fns@4.4.0` · `use-stick-to-bottom@1.1.6` | Cached model/chat queries, optimistic mutations, date-grouped sidebar, smooth chat auto-scroll |
 | **UI, Styling &amp; Motion** | `tailwindcss@4` · `shadcn@4.13.0` (`base-lyra`) · `@base-ui/react` · `lucide-react` · `@remixicon/react` · `next-themes` · `sonner` · `tw-animate-css` · `motion@12` | OKLCH dark-first design system, `Plus Jakarta Sans` + `JetBrains Mono`, modals, popovers, toasts |
-| **Pre-Bundled AI Elements** | `components/ai-elements/*` (45+ primitives) · `@xyflow/react` · `@rive-app/react-webgl2` · `tokenlens` · `cmdk` · `media-chrome` · `ansi-to-react` | Ready-to-wire UI building blocks for agents, artifacts, workflows, voice/speech, sandboxes &amp; tool calls |
 
 <p align="center">
   <img src="./docs/assets/divider.svg" alt="" width="100%" />
@@ -509,9 +509,9 @@ NexaChat/
 │   ├── layout.tsx                          # Plus Jakarta Sans, JetBrains Mono, ThemeProvider, QueryProvider, Sonner
 │   └── loading.tsx                         # Custom animated branded loading splash screen
 ├── components/
-│   ├── ai-elements/                        # 45+ Vercel AI Elements (conversation, message, reasoning, shimmer, ...)
+│   ├── ai-elements/                        # conversation.tsx, message.tsx, reasoning.tsx, shimmer.tsx
 │   ├── providers/                          # query-provider.tsx, sidebar-provider.tsx, theme-providers.tsx
-│   ├── ui/                                 # 26+ shadcn (base-lyra) Base UI & Radix primitives
+│   ├── ui/                                 # 15 lean shadcn (base-lyra) Base UI & Radix primitives
 │   ├── delete-chat-model.tsx               # Destructive chat deletion confirmation modal
 │   ├── header.tsx                          # Sticky workspace bar with dynamic title, .md export & theme toggle
 │   ├── mode-toggle.tsx                     # Hydration-safe animated Sun/Moon dark-light toggle
@@ -539,11 +539,12 @@ NexaChat/
 ├── prisma/
 │   ├── schema.prisma                       # PostgreSQL models & enums
 │   └── migrations/                         # SQL migration history
-├── public/                                 # logo.png, nexachat.png, github.svg
+├── public/                                 # logo.png, github.svg
 ├── docs/assets/                            # Custom animated SVG banners, diagrams & icons for README
+├── .env.example                            # Environment variable template
 ├── next.config.ts                          # Experimental Server Actions 10MB body size limit
 ├── prisma.config.ts                        # Prisma 7 datasource & migration configuration
-└── package.json                            # Dependencies & scripts
+└── package.json                            # Lean dependencies & Vercel-ready scripts (`postinstall` + `build`)
 ```
 
 <p align="center">
@@ -645,7 +646,7 @@ Open **[http://localhost:3000](http://localhost:3000)** — you'll be greeted by
 | Command | Description |
 | :--- | :--- |
 | `npm run dev` | Start Next.js 16 development server at `http://localhost:3000` |
-| `npm run build` | Compile production bundle (`npx prisma generate` first in fresh CI environments) |
+| `npm run build` | Run `prisma generate && next build` (Vercel-ready out of the box) |
 | `npm run start` | Run the compiled Next.js production server |
 | `npm run lint` | Run ESLint v9 with `eslint-config-next` core-web-vitals + TypeScript rules |
 | `npx prisma studio` | Launch interactive Prisma Studio browser to inspect PostgreSQL tables |
@@ -668,21 +669,18 @@ Open **[http://localhost:3000](http://localhost:3000)** — you'll be greeted by
 ### Deploying to Vercel
 
 1. Push the repository to GitHub and import the **`15.NexaChat Project/NexaChat`** root directory into [Vercel](https://vercel.com/new).
-2. Add all 7 environment variables from the [Environment Variables](#environment-variables--security) section, setting `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` to your production domain (`https://your-domain.vercel.app`).
+2. Add all environment variables from [`.env.example`](./.env.example), setting `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` to your production domain (`https://your-domain.vercel.app`). `lib/auth.ts` also auto-trusts `VERCEL_URL` &amp; `VERCEL_PROJECT_PRODUCTION_URL`, and `/api/chat` exports `maxDuration = 60` for long streaming responses.
 3. Update your **GitHub OAuth App** Homepage URL &amp; Authorization Callback URL to `https://your-domain.vercel.app/api/auth/callback/github`.
-4. Set the Vercel Build Command to ensure the Prisma 7 client is generated before bundling:
-   ```bash
-   npx prisma generate && npm run build
-   ```
+4. Deploy directly — `package.json` runs `prisma generate` automatically on both `postinstall` and `build`, so no custom Vercel build command override is required!
 
-### Built-In Foundation for Future Expansion
+### Roadmap &amp; Extensibility
 
-NexaChat already ships with **45+ Vercel AI Elements** inside [`components/ai-elements/`](./components/ai-elements/) (`agent`, `artifact`, `canvas`, `chain-of-thought`, `checkpoint`, `code-block`, `file-tree`, `inline-citation`, `jsx-preview`, `plan`, `sandbox`, `sources`, `speech-input`, `terminal`, `tool`, `voice-selector`, `web-preview`, and more) alongside `MessageType.TOOL_CALL` in Prisma — making it effortless to extend with:
+NexaChat keeps the production bundle lean while supporting clean expansion via [`components.json`](./components.json) (`@ai-elements` registry) and `MessageType.TOOL_CALL` in Prisma:
 
-- [ ] **Agentic Tool Calling &amp; Web Search** (using `MessageType.TOOL_CALL` + `tool.tsx` / `sources.tsx`)
-- [ ] **Voice Input &amp; Speech Playback** (wiring `speech-input.tsx`, `mic-selector.tsx`, and `audio-player.tsx`)
-- [ ] **Live Interactive Artifacts &amp; Sandboxes** (wiring `artifact.tsx`, `jsx-preview.tsx`, and `sandbox.tsx`)
-- [ ] **Conversation Branching UI** (connecting `MessageBranch` already built into `components/ai-elements/message.tsx`)
+- [ ] **Agentic Tool Calling &amp; Web Search** (using `MessageType.TOOL_CALL` + `@ai-elements` `tool` / `sources`)
+- [ ] **Voice Input &amp; Speech Playback** (adding `@ai-elements` `speech-input` &amp; `audio-player`)
+- [ ] **Live Interactive Artifacts &amp; Sandboxes** (adding `@ai-elements` `artifact` &amp; `sandbox`)
+- [ ] **Conversation Branching UI** (connecting `MessageBranch` already built into [`components/ai-elements/message.tsx`](./components/ai-elements/message.tsx))
 - [ ] **Additional OAuth Providers** (Google / Discord via Better Auth `socialProviders`)
 
 <br />

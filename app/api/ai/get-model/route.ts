@@ -122,12 +122,16 @@ function detectReasoningSupport(model: OpenRouterRawModel): boolean {
 
 export async function GET() {
   try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (process.env.OPENROUTER_API_KEY) {
+      headers.Authorization = `Bearer ${process.env.OPENROUTER_API_KEY}`;
+    }
+
     const response = await fetch("https://openrouter.ai/api/v1/models", {
       method: "GET",
-      headers: {
-        Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-        "Content-Type": "application/json",
-      },
+      headers,
       // Revalidate every 5 minutes so rotated OpenRouter free models stay fresh
       next: { revalidate: 300 },
     });

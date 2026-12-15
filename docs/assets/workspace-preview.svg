@@ -148,19 +148,24 @@
 
       <!-- Bottom controls: Attach, Model Selector, Persona, Streaming Pulse, Send/Stop -->
       <rect x="14" y="58" width="26" height="24" rx="7" fill="#181E38" stroke="#FFFFFF" stroke-opacity="0.1"/>
-      <text x="27" y="74" text-anchor="middle" fill="#94A3B8" font-size="12">📎</text>
+      <path d="M29.8 68.2L25.4 72.6C24.4 73.6 22.8 73.6 21.8 72.6C20.8 71.6 20.8 70 21.8 69L26.8 64C27.5 63.3 28.6 63.3 29.3 64C30 64.7 30 65.8 29.3 66.5L24.7 71.1C24.3 71.5 23.7 71.5 23.3 71.1C22.9 70.7 22.9 70.1 23.3 69.7L27.2 65.8" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 
-      <rect x="48" y="58" width="186" height="24" rx="7" fill="#181E38" stroke="#38BDF8" stroke-opacity="0.35"/>
-      <text x="60" y="74" fill="#E0F2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">✦ Nemotron 3.5 Super VL  👁</text>
+      <rect x="48" y="58" width="194" height="24" rx="7" fill="#181E38" stroke="#38BDF8" stroke-opacity="0.35"/>
+      <text x="60" y="74" fill="#E0F2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">✦ Nemotron 3.5 Super VL</text>
+      <path d="M222 70C223.8 67.4 226.1 66.3 228.5 66.3C230.9 66.3 233.2 67.4 235 70C233.2 72.6 230.9 73.7 228.5 73.7C226.1 73.7 223.8 72.6 222 70Z" stroke="#38BDF8" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="228.5" cy="70" r="1.7" fill="#38BDF8"/>
 
-      <rect x="242" y="58" width="84" height="24" rx="7" fill="#6366F1" fill-opacity="0.18" stroke="#6366F1" stroke-opacity="0.45"/>
-      <text x="284" y="74" text-anchor="middle" fill="#C7D2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">⚙ Coder</text>
+      <rect x="250" y="58" width="84" height="24" rx="7" fill="#6366F1" fill-opacity="0.18" stroke="#6366F1" stroke-opacity="0.45"/>
+      <path d="M261 67H271M261 73H271" stroke="#A5B4FC" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="264" cy="67" r="1.6" fill="#C7D2FE"/>
+      <circle cx="268" cy="73" r="1.6" fill="#C7D2FE"/>
+      <text x="278" y="74" fill="#C7D2FE" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">Coder</text>
 
       <!-- Live Streaming indicator -->
-      <circle cx="344" cy="70" r="3.5" fill="#10B981">
+      <circle cx="352" cy="70" r="3.5" fill="#10B981">
         <animate attributeName="opacity" values="0.25;1;0.25" dur="1.1s" repeatCount="indefinite"/>
       </circle>
-      <text x="354" y="73.5" fill="#6EE7B7" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">Streaming</text>
+      <text x="362" y="73.5" fill="#6EE7B7" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="600">Streaming</text>
 
       <!-- Send Button -->
       <rect x="670" y="56" width="30" height="28" rx="9" fill="url(#accent)"/>
